@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тест нового преподавателя IQRA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a short onboarding check a candidate does on a phone
+   IDEA the IQRA platform itself: purple side rail, white cards, lesson-card plashki
+   PICTURE a 15-cell progress strip (like a week of lessons) that fills as you answer; on the result it becomes the score card
+   COLOUR white ground, ink #17142b, IQRA purple #5b3fd6 leading, green #1f9d55 correct, red #d64545 wrong
+   TYPE Outfit 600 display + Inter text
+   LAYOUT laptop: one 720px column centred, strip under the title, question card below; phone: same order, full width */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12101f);--ink:light-dark(#17142b,#ece9ff);--soft:light-dark(#6b6785,#a7a2c7);--line:light-dark(#e4e1f2,#2c2846);--card:light-dark(#f6f4ff,#1b1830);--pur:light-dark(#5b3fd6,#8f7bff);--pur2:light-dark(#ece8ff,#2a2450);--ok:light-dark(#1f9d55,#3fcf7f);--okbg:light-dark(#e7f6ee,#143524);--bad:light-dark(#d64545,#ff7b7b);--badbg:light-dark(#fdeaea,#3a1a1f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.top{background:var(--pur);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin:0 auto}
+.brand{font:700 15px Outfit,sans-serif;opacity:.85;margin:0 0 10px}
+h1{font:600 clamp(30px,6vw,44px)/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.lead{margin:0;max-width:60ch;color:#efeaff}
+.main{padding-block:24px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.strip{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin:0 0 8px}
+.cell{height:30px;border-radius:6px;background:var(--pur2);border:1px solid var(--line)}
+.cell.cur{border:2px solid var(--pur)}
+.cell.done{background:var(--pur);border-color:var(--pur)}
+.cell.ok{background:var(--ok);border-color:var(--ok)}
+.cell.no{background:var(--bad);border-color:var(--bad)}
+.meta{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,28px)}
+.q{font:600 clamp(20px,3.6vw,24px)/1.25 Outfit,sans-serif;margin:0 0 18px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px;cursor:pointer;min-height:52px}
+.opt:hover{border-color:var(--pur)}
+.opt.sel{border-color:var(--pur);background:var(--pur2)}
+.dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--soft);margin-top:2px}
+.opt.sel .dot{border:6px solid var(--pur)}
+.row{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.btn{font:600 16px Inter,sans-serif;border:0;border-radius:12px;padding:14px 22px;cursor:pointer;background:var(--pur);color:#fff;min-height:48px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:transparent;color:var(--pur);border:1.5px solid var(--line)}
+label{display:block;font-weight:600;margin:0 0 6px}
+input{width:100%;font:16px Inter,sans-serif;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-bottom:14px}
+input:focus{outline:2px solid var(--pur);border-color:transparent}
+.steps{margin:0 0 18px;padding-left:20px}
+.steps li{margin-bottom:6px}
+.res{text-align:center}
+.score{font:700 clamp(64px,16vw,96px)/1 Outfit,sans-serif;letter-spacing:-.03em;margin:6px 0}
+.badge{display:inline-block;font-weight:600;padding:6px 14px;border-radius:999px;margin:6px 0 12px}
+.pass{background:var(--okbg);color:var(--ok)}
+.fail{background:var(--badbg);color:var(--bad)}
+.who{font:600 20px Outfit,sans-serif;margin:4px 0 2px}
+.when{color:var(--soft);font-size:14px;margin:0 0 14px}
+.shot{background:var(--pur2);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:14px;text-align:left}
+h2{font:600 24px/1.2 Outfit,sans-serif;margin:32px 0 12px}
+.mis{border-left:3px solid var(--bad);padding:4px 0 4px 14px;margin:0 0 16px}
+.mis p{margin:2px 0}
+.mis .y{color:var(--bad)}
+.mis .c{color:var(--ok);font-weight:500}
+.allok{color:var(--ok);font-weight:500}
+@media(max-width:480px){.strip{gap:3px}.cell{height:24px;border-radius:4px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <p class="brand">IQRA · Кафедра казахского языка</p>
+  <h1>Тест нового преподавателя</h1>
+  <p class="lead">15 вопросов по «Карте нового преподавателя IQRA». Чтобы сдать, нужно ответить правильно минимум на 13.</p>
+</div></header>
+
+<main class="main"><div class="wrap">
+  <div class="strip" id="strip"></div>
+  <div class="meta"><span id="prog">Вопрос 0 из 15</span><span id="hint">Проходной балл: 13</span></div>
+  <section id="view"></section>
+</div></main>
+
+<script>
+{
+const QS=[
+["Урок в 12:00. Когда нужно отправить ссылку на Google Meet в Telegram-группу ученика?",["За 5 минут до урока, в 11:55","Ровно в 12:00","За час до урока","Когда ученик сам попросит ссылку"]],
+["Урок в 12:00. Когда заполняется малый отчёт (зашёл / не зашёл)?",["В 12:03, в начале урока","После окончания урока","Вечером, до 23:00","Только если ученик не пришёл"]],
+["До какого времени нужно заполнить полный отчёт об уроке?",["До 23:00 того же дня","До 12:00 следующего дня","До конца недели","Когда будет время"]],
+["Что будет, если заполнить отчёт не в день урока (позже 23:00)?",["Урок не засчитывается и не оплачивается","Урок оплатят наполовину","Ничего, главное заполнить","Нужно написать объяснительную, но урок оплатят"]],
+["Ученик не зашёл и не предупредил. Сколько вы ждёте его в Google Meet?",["15 минут","5 минут","40 минут, весь урок","Сразу выходите"]],
+["Ученик так и не пришёл. Что выбираете в большом отчёте?",["«0.5 — студент не пришёл»","«Урок состоялся»","«Урок не состоялся»","Отчёт не заполняется"]],
+["Сколько компания оплачивает, если ученик не пришёл и не предупредил?",["0,5 урока","Полный урок","Ничего","Зависит от куратора"]],
+["Ученик заранее предупредил, что не придёт. Как заполнить отчёты?",["Малый: «Предупредил, что не зайдёт», большой: «Урок не состоялся»","Малый: «Не зашёл», большой: «0.5 — студент не пришёл»","Малый: «Зашёл», большой: «Урок состоялся»","Ничего заполнять не нужно"]],
+["Вы заболели и не можете провести урок. Что делаете?",["Сразу пишу руководителю кафедры, замену прошу только после его разрешения","Сразу нажимаю «Запросить замену» на платформе","Пишу ученику и отменяю урок","Прошу знакомого коллегу провести урок"]],
+["Где идёт общение с учениками и когда нужно вступить в их группы?",["В Telegram, во все группы до первого урока","В WhatsApp, после первого урока","В Google Meet, во время урока","Вступать не обязательно, ссылку отправит куратор"]],
+["Как узнать, кто старший куратор вашего ученика?",["Платформа → Расписание → ученик → карточка ученика → внизу «Старший куратор»","Спросить у ученика","Написать в чат «Новости»","Это всегда один и тот же куратор"]],
+["Нужно изменить время урока, добавить или удалить ученика. К кому обращаться?",["К диспетчеру","К старшему куратору","К ученику","В чат «Замены»"]],
+["Ученик капризничает, не делает задания, плохо посещает. К кому обращаться?",["К старшему куратору ученика, на рабочий номер","К руководителю кафедры на личный номер","К диспетчеру","Ни к кому, решаю сам"]],
+["Вопросы по зарплате, договору, КТП и методике. К кому обращаться?",["К руководителю кафедры","К старшему куратору","К диспетчеру","В чат «Новости»"]],
+["С какого аккаунта нужно проводить уроки в Google Meet?",["Только с корпоративного Google-аккаунта IQRA","С любого личного Gmail","Через Zoom, если удобнее","С аккаунта ученика"]]
+];
+const N=QS.length,PASS=13;
+let st={name:"",phone:"",i:-1,order:[],ans:[]};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+
+function strip(final){
+  $("#strip").innerHTML=Array.from({length:N},(_,k)=>{
+    let c="cell";
+    if(final)c+=st.ans[k]===0?" ok":" no";
+    else if(k<st.i||st.ans[k]!=null&&k!==st.i)c+=" done";
+    if(!final&&k===st.i)c+=" cur";
+    return `<div class="${c}"></div>`}).join("");
+  $("#prog").textContent=final?"Тест завершён":st.i<0?"Вопрос 0 из "+N:`Вопрос ${st.i+1} из ${N}`;
+}
+
+function start(){
+  strip(false);
+  $("#view").innerHTML=`<div class="card">
+    <p class="q">Перед началом</p>
+    <ol class="steps"><li>Внимательно прочитайте «Карту нового преподавателя IQRA».</li><li>Впишите имя и телефон и ответьте на 15 вопросов.</li><li>В конце сделайте скриншот результата и отправьте его руководителю кафедры.</li></ol>
+    <form id="f"><label for="nm">Имя и фамилия</label><input id="nm" autocomplete="name" required value="${esc(st.name)}" placeholder="Например, Айгерим Сапарова">
+    <label for="ph">Телефон</label><input id="ph" type="tel" autocomplete="tel" required value="${esc(st.phone)}" placeholder="8 7xx xxx xx xx">
+    <button class="btn" type="submit">Начать тест</button></form></div>`;
+  $("#f").addEventListener("submit",e=>{e.preventDefault();
+    st.name=$("#nm").value.trim();st.phone=$("#ph").value.trim();
+    if(!st.name||!st.phone)return;
+    st.order=QS.map(q=>shuffle(q[1].map((_,k)=>k)));st.ans=Array(N).fill(null);st.i=0;show();});
+}
+
+function show(){
+  strip(false);
+  const q=QS[st.i],ord=st.order[st.i],a=st.ans[st.i];
+  $("#view").innerHTML=`<div class="card"><p class="q">${esc(q[0])}</p>
+    ${ord.map(k=>`<button type="button" class="opt${a===k?" sel":""}" data-k="${k}"><span class="dot"></span><span>${esc(q[1][k])}</span></button>`).join("")}
+    <div class="row"><button class="btn ghost" id="back" ${st.i===0?"disabled":""}>Назад</button>
+    <button class="btn" id="next" ${a==null?"disabled":""}>${st.i===N-1?"Завершить тест":"Дальше"}</button></div></div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{st.ans[st.i]=+b.dataset.k;show()}));
+  $("#back").addEventListener("click",()=>{if(st.i>0){st.i--;show()}});
+  $("#next").addEventListener("click",()=>{if(st.ans[st.i]==null)return;if(st.i<N-1){st.i++;show()}else result()});
+}
+
+function result(){
+  strip(true);
+  const score=st.ans.filter(a=>a===0).length,ok=score>=PASS;
+  const d=new Date(),when=d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})+", "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+  const wrong=QS.map((q,k)=>({q,k})).filter(x=>st.ans[x.k]!==0);
+  $("#view").innerHTML=`<div class="card res">
+    <p class="who">${esc(st.name)}</p><p class="when">${esc(st.phone)} · ${esc(when)}</p>
+    <div class="score">${score} / ${N}</div>
+    <span class="badge ${ok?"pass":"fail"}">${ok?"Тест сдан":"Тест не сдан, нужно минимум "+PASS}</span>
+    <div class="shot">📸 Сделайте скриншот этого экрана и отправьте руководителю кафедры Альмансуру: 8 706 651 47 71.${ok?"":" Затем перечитайте «Карту» и пройдите тест ещё раз."}</div>
+  </div>
+  <h2>Разбор ошибок</h2>
+  ${wrong.length?wrong.map(x=>`<div class="mis"><p><b>${esc(x.q[0])}</b></p><p class="y">Ваш ответ: ${esc(x.q[1][st.ans[x.k]])}</p><p class="c">Правильно: ${esc(x.q[1][0])}</p></div>`).join(""):`<p class="allok">Ошибок нет, отличный результат.</p>`}
+  <div class="row"><button class="btn ghost" id="again">Пройти заново</button></div>`;
+  $("#again").addEventListener("click",()=>{st.i=-1;start();window.scrollTo(0,0)});
+  window.scrollTo(0,0);
+}
+start();
+}
+</script>
+
+</body>
+</html>
